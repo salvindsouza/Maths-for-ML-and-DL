@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Math → ML Mastery Roadmap</title>
+<title>Math → ML & Beyond Mastery Roadmap</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=JetBrains+Mono:wght@300;400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -16,6 +16,8 @@
     --steel: #3a5068;
     --muted: #6b6560;
     --highlight: #fff3cd;
+    --project: #2a4a3a;
+    --spiral: #6a3a6a;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -64,7 +66,7 @@
   .hero-sub {
     font-size: 16px;
     color: rgba(245,240,232,0.7);
-    max-width: 560px;
+    max-width: 600px;
     font-weight: 300;
   }
   .hero-stats {
@@ -92,6 +94,23 @@
     color: rgba(245,240,232,0.5);
     margin-top: 4px;
   }
+
+  /* SPIRAL NOTICE */
+  .spiral-notice {
+    background: var(--spiral);
+    color: var(--paper);
+    padding: 18px 40px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .spiral-notice-icon {
+    font-size: 22px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .spiral-notice-text { font-size: 13px; line-height: 1.6; color: rgba(245,240,232,0.85); }
+  .spiral-notice-text strong { color: white; font-size: 13px; }
 
   /* LAYOUT */
   .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
@@ -161,6 +180,7 @@
   .topic-card.core { border-top-color: var(--accent); }
   .topic-card.visual { border-top-color: var(--sage); }
   .topic-card.ml-link { border-top-color: var(--steel); }
+  .topic-card.universal { border-top-color: var(--spiral); }
 
   .topic-badge {
     font-family: 'JetBrains Mono', monospace;
@@ -175,7 +195,7 @@
   .badge-core { background: rgba(200,75,49,0.1); color: var(--accent); }
   .badge-visual { background: rgba(90,122,90,0.1); color: var(--sage); }
   .badge-ml { background: rgba(58,80,104,0.1); color: var(--steel); }
-  .badge-exercise { background: rgba(212,168,67,0.15); color: #8a6820; }
+  .badge-universal { background: rgba(106,58,106,0.12); color: var(--spiral); }
 
   .topic-name {
     font-family: 'Playfair Display', serif;
@@ -196,8 +216,74 @@
     border-radius: 2px;
     color: var(--steel);
     border-left: 2px solid var(--steel);
+    margin-bottom: 6px;
   }
   .topic-ml-use strong { display: block; color: var(--muted); font-size: 9px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+  .topic-universal-use {
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(106,58,106,0.06);
+    padding: 8px 10px;
+    border-radius: 2px;
+    color: var(--spiral);
+    border-left: 2px solid var(--spiral);
+    margin-top: 6px;
+  }
+  .topic-universal-use strong { display: block; color: var(--muted); font-size: 9px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+
+  /* PARALLEL PROJECT BOX */
+  .project-box {
+    background: var(--project);
+    color: var(--paper);
+    border-radius: 2px;
+    padding: 22px 26px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-box::before {
+    content: '</>';
+    position: absolute;
+    right: 20px;
+    top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 40px;
+    color: rgba(255,255,255,0.06);
+  }
+  .project-box-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #7ecba0;
+    margin-bottom: 8px;
+  }
+  .project-box h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: white;
+  }
+  .project-box p {
+    font-size: 13px;
+    color: rgba(245,240,232,0.75);
+    margin-bottom: 12px;
+  }
+  .project-tasks {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 6px;
+  }
+  .project-tasks li {
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    color: #7ecba0;
+    padding-left: 14px;
+    position: relative;
+  }
+  .project-tasks li::before { content: '▸'; position: absolute; left: 0; }
 
   /* SECTION DIVIDERS */
   .section-label {
@@ -240,6 +326,19 @@
   }
   .resource-pill:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .resource-pill .type { font-size: 9px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* SPIRAL REVIEW REMINDER */
+  .spiral-review {
+    background: rgba(106,58,106,0.08);
+    border: 1px solid rgba(106,58,106,0.25);
+    border-radius: 2px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--spiral);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .spiral-review strong { display: block; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; opacity: 0.7; }
 
   /* EXERCISES */
   .exercises-box {
@@ -335,6 +434,64 @@
   .tag { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 10px; font-family: 'JetBrains Mono', monospace; }
   .tag-daily { background: rgba(90,122,90,0.3); color: #9bc49b; }
   .tag-weekly { background: rgba(58,80,104,0.3); color: #9bb5cb; }
+  .tag-optional { background: rgba(212,168,67,0.2); color: #d4a843; }
+
+  /* PAPER READING SECTION */
+  .papers-section {
+    padding: 50px 40px;
+    background: #1a1a2e;
+    color: var(--paper);
+  }
+  .papers-section h2 { font-family: 'Playfair Display', serif; font-size: 30px; margin-bottom: 8px; }
+  .papers-sub { font-size: 13px; color: rgba(245,240,232,0.4); margin-bottom: 30px; font-family: 'JetBrains Mono', monospace; }
+  .paper-how-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px;
+    padding: 22px 26px;
+    margin-bottom: 28px;
+  }
+  .paper-how-box h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .paper-steps { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .paper-steps li { font-size: 13px; color: rgba(245,240,232,0.8); padding-left: 20px; position: relative; }
+  .paper-steps li::before { content: counter(step); counter-increment: step; position: absolute; left: 0; color: var(--gold); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; }
+  .paper-steps { counter-reset: step; }
+  .paper-ladder {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .paper-rung {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 2px;
+    padding: 16px;
+    border-left: 3px solid var(--gold);
+  }
+  .paper-rung-level {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .paper-rung-title { font-size: 13px; font-weight: 700; color: white; margin-bottom: 4px; }
+  .paper-rung-desc { font-size: 12px; color: rgba(245,240,232,0.55); }
+  .paper-rung.rung2 { border-left-color: #7ecba0; }
+  .paper-rung.rung2 .paper-rung-level { color: #7ecba0; }
+  .paper-rung.rung3 { border-left-color: var(--accent); }
+  .paper-rung.rung3 .paper-rung-level { color: var(--accent); }
+  .paper-rung.rung4 { border-left-color: #b07ecb; }
+  .paper-rung.rung4 .paper-rung-level { color: #b07ecb; }
 
   /* TOOLS VISUAL */
   .tools-section { padding: 50px 40px; background: var(--cream); }
@@ -393,7 +550,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: gap;
+    flex-wrap: wrap;
+    gap: 10px;
   }
   .footer-quote {
     font-style: italic;
@@ -403,9 +561,10 @@
   }
 
   @media (max-width: 600px) {
-    .hero, .phase-body, .tracker-section, .tools-section, .mindset-section { padding: 30px 20px; }
+    .hero, .phase-body, .tracker-section, .tools-section, .mindset-section, .papers-section { padding: 30px 20px; }
     .phase-banner { padding: 14px 20px; }
     .hero-stats { gap: 20px; }
+    .spiral-notice { padding: 16px 20px; }
   }
 </style>
 </head>
@@ -413,22 +572,35 @@
 
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-tag">// your personal curriculum</div>
-  <h1>From Zero<br>to <span>Deep Learning</span><br>Math Mastery</h1>
-  <p class="hero-sub">A structured, intuition-first roadmap — built so every concept sticks permanently. No rote memorization. Only understanding.</p>
+  <div class="hero-tag">// your personal curriculum · v2 rebuilt</div>
+  <h1>From Zero to<br><span>Deep Learning</span><br>& Beyond</h1>
+  <p class="hero-sub">A spiral, intuition-first roadmap — strong enough for ML, physics, and chemistry. Every concept earned through understanding, not memorization. A live project runs from day one.</p>
   <div class="hero-stats">
     <div class="stat">
       <div class="stat-num">5</div>
       <div class="stat-label">Phases</div>
     </div>
     <div class="stat">
-      <div class="stat-num">12–18</div>
+      <div class="stat-num">14–20</div>
       <div class="stat-label">Months</div>
     </div>
     <div class="stat">
-      <div class="stat-num">∞</div>
-      <div class="stat-label">Intuition</div>
+      <div class="stat-num">Spiral</div>
+      <div class="stat-label">Method</div>
     </div>
+    <div class="stat">
+      <div class="stat-num">1hr</div>
+      <div class="stat-label">Per Day</div>
+    </div>
+  </div>
+</div>
+
+<!-- SPIRAL METHOD NOTICE -->
+<div class="spiral-notice">
+  <div class="spiral-notice-icon">🌀</div>
+  <div class="spiral-notice-text">
+    <strong>The Spiral Method — How This Roadmap Works</strong>
+    Every topic is visited twice. First pass: intuition only — visuals, analogies, big picture. No pressure. Second pass (in a later phase): rigour, derivations, and depth. This means you're never blocked and never bored. You build a mental scaffold first, then fill it with detail. This is also how great physicists and mathematicians actually learn — breadth first, then depth.
   </div>
 </div>
 
@@ -439,11 +611,11 @@
     <div class="phase-num">Phase 01</div>
     <div class="phase-title">The Language of Math — Pre-Calculus</div>
   </div>
-  <div class="phase-duration">Weeks 1–6</div>
+  <div class="phase-duration">Weeks 1–4 · Spiral Pass 1</div>
 </div>
 
 <div class="phase-body">
-  <p class="phase-intro">Before calculus, you need to speak math fluently. Functions, graphs, and algebra are the grammar. Skip this and everything after will feel foreign.</p>
+  <p class="phase-intro">Before calculus, you need to speak math fluently. Functions, graphs, and algebra are the grammar. This phase moves faster than you think — you already think analytically from your data work. Build the visual instinct, not the exam skill.</p>
 
   <div class="topic-grid">
 
@@ -451,50 +623,67 @@
       <span class="topic-badge badge-core">Core</span>
       <div class="topic-name">Functions & Graphs</div>
       <div class="topic-why">A function is a machine: input → output. Everything in ML is a function — your model, your loss, your activation. You need to read graphs like sentences.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>ReLU, sigmoid, tanh — these are all functions you'll graph and reason about.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>ReLU, sigmoid, tanh — these are all functions you'll graph and reason about.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Velocity as a function of time. Concentration as a function of temperature.</div>
     </div>
 
     <div class="topic-card core">
       <span class="topic-badge badge-core">Core</span>
       <div class="topic-name">Algebra of Equations</div>
       <div class="topic-why">Rearranging equations is how you derive formulas. Backpropagation is just algebra — chain rule applied carefully step by step.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Deriving the gradient update rule from scratch requires clean algebraic manipulation.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Deriving the gradient update rule from scratch requires clean algebraic manipulation.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Rearranging F=ma, PV=nRT — every physics law is algebra in disguise.</div>
     </div>
 
     <div class="topic-card visual">
       <span class="topic-badge badge-visual">Visual First</span>
       <div class="topic-name">Exponential & Log Functions</div>
       <div class="topic-why">Logarithms turn multiplication into addition. They tame huge numbers. Understanding why log appears in cross-entropy loss requires this foundation.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Log-likelihood, cross-entropy loss, softmax — all log-heavy.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Log-likelihood, cross-entropy loss, softmax — all log-heavy.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Radioactive decay, pH scale, Richter scale — all exponential/log phenomena.</div>
     </div>
 
     <div class="topic-card core">
       <span class="topic-badge badge-core">Core</span>
       <div class="topic-name">Trigonometry Basics</div>
-      <div class="topic-why">Sine/cosine encode periodicity. Positional encodings in Transformers use sinusoidal functions. You need to know how sin/cos behave visually.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Transformer positional encodings, Fourier features in neural networks.</div>
+      <div class="topic-why">Sine/cosine encode periodicity and rotation. Positional encodings in Transformers use sinusoidal functions. You need to know how sin/cos behave visually.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Transformer positional encodings, Fourier features in neural networks.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Wave mechanics, AC circuits, molecular vibration modes.</div>
     </div>
 
   </div>
 
+  <!-- PARALLEL PROJECT -->
+  <div class="project-box">
+    <div class="project-box-label">🔨 Parallel Project — Phase 1</div>
+    <h4>Plot Your World</h4>
+    <p>Start a Jupyter Notebook called <code>my_math_lab.ipynb</code>. Every week, pick one real-world phenomenon and model it as a function. Plot it. Describe it. This notebook grows with you through all 5 phases.</p>
+    <ul class="project-tasks">
+      <li>Week 1: Plot population growth (exponential) vs savings account (linear)</li>
+      <li>Week 2: Plot a sigmoid curve — label where it's used as an activation</li>
+      <li>Week 3: Plot sin(x) and cos(x) — overlay them, note the phase shift</li>
+      <li>Week 4: Build a function that takes a number, returns its log — test edge cases</li>
+    </ul>
+  </div>
+
   <div class="section-label">Resources for Phase 1</div>
   <div class="resources-row">
-    <a href="https://www.khanacademy.org/math/algebra" target="_blank" class="resource-pill">📺 <span>Khan Academy — Algebra & Pre-Calc <span class="type">free video</span></span></a>
-    <a href="https://www.youtube.com/c/3blue1brown" target="_blank" class="resource-pill">📺 <span>3Blue1Brown — Essence of... series <span class="type">youtube</span></span></a>
+    <a href="https://www.khanacademy.org/math/algebra" target="_blank" class="resource-pill">📺 <span>Khan Academy — Algebra & Pre-Calc <span class="type">free · start here</span></span></a>
+    <a href="https://www.youtube.com/c/3blue1brown" target="_blank" class="resource-pill">📺 <span>3Blue1Brown — Essence of... series <span class="type">youtube · visual</span></span></a>
     <a href="https://artofproblemsolving.com/store/book/prealgebra" target="_blank" class="resource-pill">📖 <span>Art of Problem Solving — Pre-Algebra <span class="type">book</span></span></a>
     <a href="https://www.desmos.com/calculator" target="_blank" class="resource-pill">🛠️ <span>Desmos.com — graph everything <span class="type">interactive</span></span></a>
     <a href="https://www.geogebra.org/graphing" target="_blank" class="resource-pill">🛠️ <span>GeoGebra — visual algebra <span class="type">interactive</span></span></a>
   </div>
 
   <div class="exercises-box">
-    <h4>🔥 Brain Warm-Up Exercises — Phase 1</h4>
+    <h4>🔥 Daily Exercises — Phase 1 · ~45 min/day</h4>
     <ul class="exercise-list">
-      <li>Plot 5 different functions daily on Desmos — describe what you see in words</li>
-      <li>For every function you learn, write "what does the output do as input grows?"</li>
-      <li>Rewrite the same equation 3 different ways (isolate each variable)</li>
-      <li>Guess the graph shape before plotting — then check. Build intuition</li>
-      <li>Log vs Linear: compare e^x, x², x, ln(x) on one graph. Write 3 observations</li>
-      <li>Solve 3 Khan Academy exercises per topic before moving on — no skipping</li>
+      <li>Plot 3 functions on Desmos — describe in plain words what the output does</li>
+      <li>Guess the graph shape before plotting — then verify. Build visual instinct</li>
+      <li>Rewrite one equation 3 ways — isolate each variable in turn</li>
+      <li>Compare e^x, x², x, ln(x) on one graph — write 2 observations</li>
+      <li>After each topic: one Feynman test — explain it aloud in 60 seconds</li>
+      <li>Weekly: add one real-world function to your Jupyter lab notebook</li>
     </ul>
   </div>
 </div>
@@ -504,94 +693,131 @@
 <div class="phase-banner p2">
   <div>
     <div class="phase-num">Phase 02</div>
-    <div class="phase-title">Calculus — The Engine of Learning</div>
+    <div class="phase-title">Calculus + Differential Equations — The Engine of Change</div>
   </div>
-  <div class="phase-duration">Weeks 7–18</div>
+  <div class="phase-duration">Weeks 5–16 · Spiral Pass 1 + 2</div>
 </div>
 
 <div class="phase-body">
-  <p class="phase-intro">Calculus is just two big ideas: how fast things change (derivatives) and how things accumulate (integrals). Every gradient descent step you'll ever run is calculus.</p>
+  <p class="phase-intro">Calculus is two ideas: how things change (derivatives) and how things accumulate (integrals). Differential equations describe how change leads to more change — the language of physics, chemistry, and biological systems. Every gradient descent step and every physical law lives here.</p>
 
   <div class="topic-grid">
 
     <div class="topic-card core">
       <span class="topic-badge badge-core">Core</span>
       <div class="topic-name">Limits & Continuity</div>
-      <div class="topic-why">Limits answer: "what is the function approaching even if it can't get there?" This is the honest definition of a derivative. Without it, calculus is just tricks with no foundation.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Understanding why learning rate can't be too large — gradient behavior at extremes.</div>
+      <div class="topic-why">The honest foundation of calculus. What is the function approaching even if it can't get there? Without limits, derivatives are just tricks. With limits, they're rigorous.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Why learning rate can't be arbitrarily large — gradient behavior at extremes.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Instantaneous velocity, reaction rate at a specific moment.</div>
     </div>
 
     <div class="topic-card core">
       <span class="topic-badge badge-core">Core</span>
       <div class="topic-name">Derivatives — Rate of Change</div>
-      <div class="topic-why">The derivative tells you the slope at any point. Training a neural network means following the slope downhill (gradient descent) to minimize loss. This IS the derivative.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Gradient descent. Every weight update in every model ever trained.</div>
+      <div class="topic-why">The derivative tells you the slope at any point. Training a neural network means following the slope downhill. This IS the derivative.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Gradient descent. Every weight update in every model ever trained.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Velocity is the derivative of position. Acceleration is the derivative of velocity.</div>
     </div>
 
     <div class="topic-card ml-link">
       <span class="topic-badge badge-ml">ML Critical</span>
       <div class="topic-name">Chain Rule</div>
-      <div class="topic-why">The chain rule computes derivatives of composed functions. Backpropagation IS the chain rule applied layer by layer through your network. This is the single most important calculus concept for DL.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Backpropagation. Automatic differentiation (PyTorch autograd). Every optimizer.</div>
+      <div class="topic-why">The chain rule computes derivatives of composed functions. Backpropagation IS the chain rule applied layer by layer. This is the single most important calculus concept for deep learning.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Backpropagation. PyTorch autograd. Every optimizer. The math heart of DL.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Thermodynamic chain relationships — ∂P/∂T via intermediate variables.</div>
     </div>
 
     <div class="topic-card visual">
       <span class="topic-badge badge-visual">Visual First</span>
       <div class="topic-name">Partial Derivatives</div>
-      <div class="topic-why">When a function has multiple inputs, you differentiate with respect to one at a time. ML models have millions of parameters — each weight gets its own partial derivative (gradient).</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>The gradient ∇L is a vector of all partial derivatives of the loss L.</div>
+      <div class="topic-why">When a function has multiple inputs, differentiate one at a time. ML models have millions of parameters — each gets its own partial derivative (gradient).</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>The gradient ∇L is a vector of all partial derivatives of the loss.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Heat flow in 3D space. Multi-variable potential energy surfaces.</div>
     </div>
 
     <div class="topic-card core">
       <span class="topic-badge badge-core">Core</span>
-      <div class="topic-name">Gradient & Directional Derivative</div>
-      <div class="topic-why">The gradient points in the direction of steepest increase. Flip its sign → steepest decrease. That's gradient descent. Visualize a ball rolling down a bowl.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>SGD, Adam, RMSProp — all gradient-based optimizers.</div>
+      <div class="topic-name">Gradient & Optimization</div>
+      <div class="topic-why">The gradient points in the direction of steepest increase. Flip its sign → steepest decrease. That's gradient descent. Visualize a ball rolling down a bowl. Finding minima and maxima is what training IS.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>SGD, Adam, RMSProp. Loss minimization, saddle points, local vs global minima.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Minimizing potential energy to find equilibrium states in molecules.</div>
     </div>
 
     <div class="topic-card core">
       <span class="topic-badge badge-core">Core</span>
-      <div class="topic-name">Integrals & Area</div>
-      <div class="topic-why">Integration is accumulation — summing infinitely many infinitely small pieces. It underpins probability density functions, expected values, and information theory.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Probability distributions, KL divergence, Bayesian inference, VAEs.</div>
+      <div class="topic-name">Integrals & Accumulation</div>
+      <div class="topic-why">Integration is summing infinitely many infinitely small pieces. It underpins probability density functions, expected values, and information theory in ML.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Probability distributions, KL divergence, Bayesian inference, VAEs.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Work done by a force. Total charge. Amount of reactant consumed over time.</div>
     </div>
 
     <div class="topic-card ml-link">
       <span class="topic-badge badge-ml">ML Critical</span>
       <div class="topic-name">Taylor Series & Approximation</div>
-      <div class="topic-why">Any smooth function can be approximated locally with a polynomial. Optimizers like Newton's method and second-order methods use this. Loss landscape analysis uses this.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Adam optimizer derivation, curvature of loss surfaces, Hessian-based analysis.</div>
+      <div class="topic-why">Any smooth function can be approximated locally with a polynomial. Second-order optimizers use this. Loss landscape analysis uses this. It also appears in physics everywhere.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Adam optimizer derivation, curvature of loss surfaces, Hessian-based analysis.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Small-angle approximation in pendulums. Linearization of nonlinear systems.</div>
     </div>
 
-    <div class="topic-card visual">
-      <span class="topic-badge badge-visual">Visual First</span>
-      <div class="topic-name">Optimization — Minima & Maxima</div>
-      <div class="topic-why">Where is the derivative zero? That's where functions reach peaks or valleys. Training = finding the parameter values where loss is at its valley (minimum).</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Loss minimization, saddle points, local vs global minima in training.</div>
+    <div class="topic-card universal">
+      <span class="topic-badge badge-universal">Universal · Physics/Chem</span>
+      <div class="topic-name">Differential Equations (ODEs)</div>
+      <div class="topic-why">A differential equation describes a system by how it changes rather than what it is. Newton's laws are ODEs. Chemical kinetics are ODEs. Even neural network continuous-depth models (Neural ODEs) are ODEs.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Neural ODEs, continuous-time models, physics-informed neural networks (PINNs).</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>F=ma in motion. Population growth. Radioactive decay. Reaction rate equations.</div>
     </div>
 
+    <div class="topic-card universal">
+      <span class="topic-badge badge-universal">Universal · Physics/Chem</span>
+      <div class="topic-name">Complex Numbers & Fourier</div>
+      <div class="topic-why">Complex numbers extend the number line into a plane — enabling rotation and oscillation math. The Fourier transform decomposes any signal into sine waves. Used in quantum mechanics, spectroscopy, and signal processing.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Fourier features in neural nets, FFT-based layers, transformer positional encodings, audio ML.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Quantum wavefunctions, NMR spectroscopy, wave optics, AC circuit analysis.</div>
+    </div>
+
+  </div>
+
+  <!-- PARALLEL PROJECT -->
+  <div class="project-box">
+    <div class="project-box-label">🔨 Parallel Project — Phase 2</div>
+    <h4>Gradient Descent from Scratch</h4>
+    <p>Build a pure Python gradient descent optimizer that minimizes a function of your choice. No libraries. Watch the loss curve drop. This is the moment calculus becomes real — you'll feel the derivative working.</p>
+    <ul class="project-tasks">
+      <li>Week 5–6: Implement derivative numerically — plot function + slope at each point</li>
+      <li>Week 7–8: Build gradient descent on y = x² — watch it find the minimum</li>
+      <li>Week 9–10: Extend to 2D function — implement partial derivatives manually</li>
+      <li>Week 11–12: Add learning rate experiments — observe what happens when it's too large</li>
+      <li>Week 13–14: Simulate a simple ODE (population growth) using Euler's method</li>
+      <li>Week 15–16: Visualize a Fourier decomposition of a square wave in Python</li>
+    </ul>
   </div>
 
   <div class="section-label">Resources for Phase 2</div>
   <div class="resources-row">
-    <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr" target="_blank" class="resource-pill">📺 <span>3Blue1Brown — Essence of Calculus <span class="type">youtube (watch first!)</span></span></a>
-    <a href="https://www.youtube.com/c/ProfessorLeonard" target="_blank" class="resource-pill">📺 <span>Professor Leonard — Calculus 1 & 2 <span class="type">youtube deep-dive</span></span></a>
-    <a href="https://calculusmadeeasy.org/" target="_blank" class="resource-pill">📖 <span>Calculus Made Easy — Thompson <span class="type">free online book</span></span></a>
-    <a href="https://www.symbolab.com/" target="_blank" class="resource-pill">🛠️ <span>Symbolab.com — step-by-step solver <span class="type">practice tool</span></span></a>
-    <a href="https://matplotlib.org/stable/tutorials/index.html" target="_blank" class="resource-pill">🐍 <span>Python + matplotlib — plot derivatives <span class="type">docs</span></span></a>
-    <a href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" target="_blank" class="resource-pill">📺 <span>StatQuest — backprop visually <span class="type">youtube</span></span></a>
+    <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr" target="_blank" class="resource-pill">📺 <span>3Blue1Brown — Essence of Calculus <span class="type">youtube · watch first</span></span></a>
+    <a href="https://www.youtube.com/c/ProfessorLeonard" target="_blank" class="resource-pill">📺 <span>Professor Leonard — Calculus 1 & 2 <span class="type">youtube · deep-dive</span></span></a>
+    <a href="https://calculusmadeeasy.org/" target="_blank" class="resource-pill">📖 <span>Calculus Made Easy — Thompson <span class="type">free online · oldest + clearest</span></span></a>
+    <a href="https://www.symbolab.com/" target="_blank" class="resource-pill">🛠️ <span>Symbolab — step-by-step solver <span class="type">practice tool</span></span></a>
+    <a href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" target="_blank" class="resource-pill">📺 <span>StatQuest — Backprop Visually <span class="type">youtube</span></span></a>
+    <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDNPOjrT6KVlfJuKtYTftqH6" target="_blank" class="resource-pill">📺 <span>3Blue1Brown — Differential Equations <span class="type">youtube</span></span></a>
+    <a href="https://www.youtube.com/watch?v=spUNpyF58BY" target="_blank" class="resource-pill">📺 <span>3Blue1Brown — But What is a Fourier Transform? <span class="type">youtube</span></span></a>
+    <a href="https://matplotlib.org/stable/tutorials/index.html" target="_blank" class="resource-pill">🐍 <span>Matplotlib Tutorials <span class="type">python · plot everything</span></span></a>
+  </div>
+
+  <div class="spiral-review">
+    <strong>🌀 Spiral Review — End of Phase 2</strong>
+    Before moving to Phase 3, revisit Phase 1 topics. Can you explain functions and logs without notes? Can you graph a sin wave from memory? If yes — your foundation is solid. If not — spend 3 days here. Do not skip this.
   </div>
 
   <div class="exercises-box">
-    <h4>🔥 Brain Warm-Up Exercises — Phase 2</h4>
+    <h4>🔥 Daily Exercises — Phase 2 · ~45 min/day</h4>
     <ul class="exercise-list">
-      <li>Differentiate 3 functions by hand daily — no shortcuts</li>
-      <li>Plot a function + its derivative together. Describe the relationship</li>
-      <li>Manually compute one backprop pass on a 2-layer net (paper + pen)</li>
-      <li>Write gradient descent in 10 lines of Python. Watch loss decrease</li>
-      <li>Every new formula: ask "what happens as this variable → 0? → ∞?"</li>
-      <li>Draw the loss landscape of y=x² and mark where gradient is 0</li>
-      <li>Apply chain rule to (sin(x²))' by hand. Trace every step</li>
+      <li>Differentiate 2 functions by hand daily — verify with Symbolab</li>
+      <li>Plot a function + its derivative together — describe the relationship in words</li>
+      <li>Apply chain rule to one composed function per day — trace every step</li>
+      <li>Manually compute one backprop pass on a tiny 2-node net (paper + pen)</li>
+      <li>Every formula: ask "what happens as this variable → 0? → ∞?"</li>
+      <li>Weekly project task from the box above — never skip it</li>
     </ul>
   </div>
 </div>
@@ -603,76 +829,102 @@
     <div class="phase-num">Phase 03</div>
     <div class="phase-title">Linear Algebra — The Structure of Data</div>
   </div>
-  <div class="phase-duration">Weeks 14–22</div>
+  <div class="phase-duration">Weeks 14–22 · Runs parallel with Phase 2 from week 14</div>
 </div>
 
 <div class="phase-body">
-  <p class="phase-intro">Data is vectors. Transformations are matrices. Neural networks are matrix multiplications stacked with nonlinearities. This phase runs parallel with Phase 2 from week 14 onwards.</p>
+  <p class="phase-intro">Data is vectors. Transformations are matrices. Neural networks are matrix multiplications stacked with nonlinearities. This phase reveals the geometric heart of everything — and starts running in parallel with Phase 2 from week 14 so momentum stays high.</p>
 
   <div class="topic-grid">
 
     <div class="topic-card core">
       <span class="topic-badge badge-core">Core</span>
       <div class="topic-name">Vectors & Vector Spaces</div>
-      <div class="topic-why">A vector is a list of numbers that represents a point, a direction, or a data sample. Word embeddings are vectors. Images are vectors. Your intuition for high-dimensional space starts here.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Word2Vec, embeddings, feature representations, cosine similarity.</div>
+      <div class="topic-why">A vector is a list of numbers representing a point, a direction, or a data sample. Word embeddings are vectors. Images are vectors. High-dimensional intuition starts here.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Word2Vec, embeddings, feature representations, cosine similarity.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Force, velocity, electric field — all vectors. Molecular orbital vectors in quantum chemistry.</div>
     </div>
 
     <div class="topic-card ml-link">
       <span class="topic-badge badge-ml">ML Critical</span>
       <div class="topic-name">Matrix Multiplication</div>
-      <div class="topic-why">Every layer of a neural network is a matrix multiplication. Understanding what the operation does geometrically (stretching, rotating space) gives you deep intuition for why networks work.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Forward pass in every neural network. Attention in Transformers (Q·Kᵀ).</div>
+      <div class="topic-why">Every layer of a neural network is a matrix multiplication. Understanding what it does geometrically — stretching and rotating space — gives deep intuition for why networks work.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Forward pass in every neural network. Attention in Transformers (Q·Kᵀ).</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Rotation matrices in 3D mechanics. Quantum operators as matrices.</div>
     </div>
 
     <div class="topic-card visual">
       <span class="topic-badge badge-visual">Visual First</span>
       <div class="topic-name">Eigenvectors & Eigenvalues</div>
-      <div class="topic-why">Eigenvectors are directions a matrix doesn't rotate — only stretches. They reveal the true "axes of variation" in data. PCA is entirely built on this concept.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>PCA, covariance matrices, spectral methods, stability of optimization.</div>
+      <div class="topic-why">Eigenvectors are directions a matrix doesn't rotate — only stretches. They reveal the true "axes of variation" in data. PCA is entirely built on this. Visualize it as finding the natural axes of a shape.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>PCA, covariance matrices, spectral methods, stability of optimization.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Quantum energy levels are eigenvalues. Normal modes of molecular vibration.</div>
     </div>
 
     <div class="topic-card core">
       <span class="topic-badge badge-core">Core</span>
       <div class="topic-name">Dot Product & Projections</div>
-      <div class="topic-why">The dot product measures how aligned two vectors are. Attention in Transformers literally computes "how relevant is this query to this key?" using dot products.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Attention mechanism, cosine similarity, linear regression normal equation.</div>
+      <div class="topic-why">The dot product measures how aligned two vectors are. Attention in Transformers literally computes "how relevant is this query to this key?" using dot products. Geometry and ML in one operation.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Attention mechanism, cosine similarity, linear regression normal equation.</div>
+      <div class="topic-universal-use"><strong>Physics</strong>Work = Force · displacement. Power = Force · velocity. Both are dot products.</div>
     </div>
 
     <div class="topic-card core">
       <span class="topic-badge badge-core">Core</span>
       <div class="topic-name">Matrix Decomposition (SVD)</div>
       <div class="topic-why">SVD breaks any matrix into simpler pieces — revealing its true structure. It's how you compress information while preserving what matters most.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Dimensionality reduction, recommendation systems, image compression, LoRA fine-tuning.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Dimensionality reduction, recommendation systems, image compression, LoRA fine-tuning.</div>
+      <div class="topic-universal-use"><strong>Chemistry</strong>Chemometrics, factor analysis in spectral data, molecular structure determination.</div>
     </div>
 
     <div class="topic-card visual">
       <span class="topic-badge badge-visual">Visual First</span>
       <div class="topic-name">Norms & Distances</div>
-      <div class="topic-why">How far apart are two vectors? L1 norm (Manhattan distance) and L2 norm (Euclidean distance) appear everywhere — in loss functions, in regularization, in clustering.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>L1/L2 regularization (Lasso/Ridge), MSE loss, KNN, k-means clustering.</div>
+      <div class="topic-why">How far apart are two vectors? L1 and L2 norms appear everywhere — in loss functions, regularization, and clustering. Understanding their geometry changes how you think about model behavior.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>L1/L2 regularization (Lasso/Ridge), MSE loss, KNN, k-means clustering.</div>
+      <div class="topic-universal-use"><strong>Physics</strong>Distance in coordinate spaces. Norm of a force vector.</div>
     </div>
 
   </div>
 
+  <!-- PARALLEL PROJECT -->
+  <div class="project-box">
+    <div class="project-box-label">🔨 Parallel Project — Phase 3</div>
+    <h4>Neural Network Layer from Scratch</h4>
+    <p>Implement a single fully-connected neural network layer using only NumPy. Then chain two layers. This forces you to understand what matrix multiplication IS — not just how to call it.</p>
+    <ul class="project-tasks">
+      <li>Implement matrix multiplication from scratch — no NumPy matmul</li>
+      <li>Visualize 4 matrix transforms in matplotlib (rotation, shear, scale, reflection)</li>
+      <li>Build a single linear layer: output = W·x + b — verify shapes manually</li>
+      <li>Compute eigenvalues of a 2×2 covariance matrix by hand — verify with NumPy</li>
+      <li>Implement PCA on a toy 2D dataset using SVD — plot before/after</li>
+      <li>Write the attention formula Q·Kᵀ/√d by hand — label every matrix dimension</li>
+    </ul>
+  </div>
+
   <div class="section-label">Resources for Phase 3</div>
   <div class="resources-row">
-    <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" class="resource-pill">📺 <span>3Blue1Brown — Essence of Linear Algebra <span class="type">youtube (mandatory)</span></span></a>
-    <a href="https://math.mit.edu/~gs/linearalgebra/" target="_blank" class="resource-pill">📖 <span>Introduction to Linear Algebra — Gilbert Strang <span class="type">book</span></span></a>
-    <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" class="resource-pill">📺 <span>MIT 18.06 — Gilbert Strang lectures <span class="type">OCW free</span></span></a>
-    <a href="https://numpy.org/doc/stable/user/quickstart.html" target="_blank" class="resource-pill">🛠️ <span>NumPy — implement operations in code <span class="type">python</span></span></a>
-    <a href="https://immersivemath.com/ila/index.html" target="_blank" class="resource-pill">🛠️ <span>Immersive Math — interactive LA book <span class="type">free online</span></span></a>
+    <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" class="resource-pill">📺 <span>3Blue1Brown — Essence of Linear Algebra <span class="type">youtube · mandatory first</span></span></a>
+    <a href="https://math.mit.edu/~gs/linearalgebra/" target="_blank" class="resource-pill">📖 <span>Introduction to Linear Algebra — Strang <span class="type">book</span></span></a>
+    <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" class="resource-pill">📺 <span>MIT 18.06 — Gilbert Strang Lectures <span class="type">OCW free</span></span></a>
+    <a href="https://numpy.org/doc/stable/user/quickstart.html" target="_blank" class="resource-pill">🛠️ <span>NumPy Quickstart <span class="type">python · implement everything</span></span></a>
+    <a href="https://immersivemath.com/ila/index.html" target="_blank" class="resource-pill">🛠️ <span>Immersive Math — Interactive LA Book <span class="type">free online</span></span></a>
+  </div>
+
+  <div class="spiral-review">
+    <strong>🌀 Spiral Review — End of Phase 3</strong>
+    Can you explain what a matrix multiplication does geometrically without looking it up? Can you say in plain words why PCA uses eigenvectors? Can you write the attention formula from memory? These three questions are your Phase 3 graduation test.
   </div>
 
   <div class="exercises-box">
-    <h4>🔥 Brain Warm-Up Exercises — Phase 3</h4>
+    <h4>🔥 Daily Exercises — Phase 3 · ~45 min/day</h4>
     <ul class="exercise-list">
-      <li>Implement matrix multiplication from scratch in Python (no NumPy)</li>
-      <li>Visualize 5 matrix transforms using matplotlib (rotation, shear, scale)</li>
-      <li>Compute eigenvalues of a 2×2 matrix by hand — verify with NumPy</li>
-      <li>Implement PCA from scratch using SVD — apply on toy dataset</li>
-      <li>Write attention: (Q·Kᵀ)/√d → softmax → ·V by hand</li>
-      <li>For any ML paper equation: decode each matrix dimension label</li>
+      <li>Visualize one new matrix transformation daily — draw it on paper first</li>
+      <li>For any operation: manually track the shape of every matrix involved</li>
+      <li>Compute dot products by hand — then check with NumPy</li>
+      <li>For any ML paper equation: decode every matrix dimension label</li>
+      <li>Weekly project task above — never skip</li>
+      <li>Feynman test: explain eigenvectors to an imaginary 12-year-old</li>
     </ul>
   </div>
 </div>
@@ -684,76 +936,103 @@
     <div class="phase-num">Phase 04</div>
     <div class="phase-title">Probability & Statistics — The Language of Uncertainty</div>
   </div>
-  <div class="phase-duration">Weeks 20–30</div>
+  <div class="phase-duration">Weeks 20–30 · Visual-first emphasis</div>
 </div>
 
 <div class="phase-body">
-  <p class="phase-intro">ML models don't output facts — they output probabilities. Understanding uncertainty, distributions, and statistical reasoning is what separates someone who runs models from someone who understands them.</p>
+  <p class="phase-intro">Statistics is where intuition is hardest to build — and most important. This phase is structured visual-first without exception. Every concept gets a simulation in Python before you touch the formula. That's the rule here.</p>
 
   <div class="topic-grid">
 
-    <div class="topic-card core">
-      <span class="topic-badge badge-core">Core</span>
+    <div class="topic-card visual">
+      <span class="topic-badge badge-visual">Visual First — Always</span>
       <div class="topic-name">Probability Fundamentals</div>
-      <div class="topic-why">What does P(A|B) mean? Conditional probability is the foundation of Bayes' theorem, which is the foundation of Bayesian ML, belief updating, and generative models.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Naive Bayes, Bayesian networks, posterior distributions in VAEs.</div>
+      <div class="topic-why">What does P(A|B) mean? Conditional probability is the foundation of Bayes — which is the foundation of Bayesian ML, belief updating, and generative models. Simulate coin flips before touching formulas.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Naive Bayes, Bayesian networks, posterior distributions in VAEs.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Statistical mechanics. Boltzmann distribution. Quantum measurement probability.</div>
     </div>
 
-    <div class="topic-card ml-link">
-      <span class="topic-badge badge-ml">ML Critical</span>
-      <div class="topic-name">Distributions (Gaussian, Bernoulli, etc.)</div>
-      <div class="topic-why">A distribution describes all possible outcomes and their likelihoods. The Gaussian is the most important shape in statistics. Neural network outputs are often modeled as distributions.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Output layers, noise models, VAE latent space, diffusion model forward process.</div>
+    <div class="topic-card visual">
+      <span class="topic-badge badge-visual">Visual First — Always</span>
+      <div class="topic-name">Distributions — Plot Before Formula</div>
+      <div class="topic-why">A distribution describes all possible outcomes and their likelihoods. Rule: plot every distribution before reading its formula. See the shape, then learn the equation. The Gaussian is the most important shape in all of science.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Output layers, noise models, VAE latent space, diffusion model forward process.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Maxwell-Boltzmann speed distribution. Quantum probability density functions.</div>
     </div>
 
     <div class="topic-card core">
       <span class="topic-badge badge-core">Core</span>
       <div class="topic-name">Expectation & Variance</div>
-      <div class="topic-why">Expected value is the average outcome. Variance tells you how spread out outcomes are. Loss functions are expectations over data distributions.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Expected risk, bias-variance tradeoff, stochastic gradient descent theory.</div>
+      <div class="topic-why">Expected value is the average outcome weighted by probability. Variance tells you spread. Loss functions ARE expectations over data distributions — deeply understanding this changes how you read ML papers.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Expected risk, bias-variance tradeoff, stochastic gradient descent theory.</div>
+      <div class="topic-universal-use"><strong>Physics</strong>Expectation values in quantum mechanics. Thermal averages in statistical physics.</div>
     </div>
 
     <div class="topic-card ml-link">
       <span class="topic-badge badge-ml">ML Critical</span>
       <div class="topic-name">Maximum Likelihood Estimation</div>
-      <div class="topic-why">MLE is the answer to: "what parameters make our observed data most probable?" Minimizing cross-entropy loss IS maximizing likelihood. This is why your loss function is what it is.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Every classification loss. Logistic regression. Language model training.</div>
+      <div class="topic-why">MLE answers: "what parameters make our observed data most probable?" Minimizing cross-entropy loss IS maximizing likelihood. This is the single insight that explains why your loss function is what it is.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Every classification loss. Logistic regression. Language model training objectives.</div>
+      <div class="topic-universal-use"><strong>Chemistry / Physics</strong>Parameter fitting in spectroscopy. Curve fitting in experimental data.</div>
     </div>
 
     <div class="topic-card visual">
-      <span class="topic-badge badge-visual">Visual First</span>
+      <span class="topic-badge badge-visual">Visual First — Always</span>
       <div class="topic-name">Information Theory (Entropy, KL Div)</div>
-      <div class="topic-why">Entropy measures surprise or uncertainty in a distribution. KL divergence measures how different two distributions are. These appear everywhere in modern deep learning.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Cross-entropy loss, VAE ELBO, GANs, knowledge distillation, transformer training.</div>
+      <div class="topic-why">Entropy measures surprise or uncertainty. KL divergence measures how different two distributions are. Use the "Seeing Theory" tool and simulate before formulas. These appear in virtually every modern deep learning loss.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Cross-entropy loss, VAE ELBO, GANs, knowledge distillation, transformer training.</div>
+      <div class="topic-universal-use"><strong>Physics</strong>Thermodynamic entropy. Information as a physical quantity (Landauer's principle).</div>
     </div>
 
     <div class="topic-card core">
       <span class="topic-badge badge-core">Core</span>
       <div class="topic-name">Bayes' Theorem</div>
-      <div class="topic-why">Bayes is the math of updating beliefs with evidence. Prior → evidence → posterior. This is the philosophical backbone of probabilistic ML and uncertainty quantification.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Bayesian deep learning, probabilistic models, uncertainty estimation.</div>
+      <div class="topic-why">Bayes is the math of updating beliefs with evidence. Prior → evidence → posterior. Simulate a medical test scenario in Python before deriving the formula. This makes it stick permanently.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Bayesian deep learning, probabilistic models, uncertainty estimation, Bayesian optimization.</div>
+      <div class="topic-universal-use"><strong>Physics / Chemistry</strong>Updating models of physical systems given new experimental data.</div>
     </div>
 
   </div>
 
+  <!-- PARALLEL PROJECT -->
+  <div class="project-box">
+    <div class="project-box-label">🔨 Parallel Project — Phase 4</div>
+    <h4>Probability Simulator Notebook</h4>
+    <p>Build a notebook that simulates every distribution you learn. Plot it first, derive the formula second. Then implement logistic regression from scratch using MLE — no sklearn. This is where stats becomes intuition.</p>
+    <ul class="project-tasks">
+      <li>Week 20: Simulate 10,000 coin flips — plot distribution — watch Central Limit Theorem emerge</li>
+      <li>Week 22: Plot 6 distributions (Gaussian, Bernoulli, Poisson, Exponential, Beta, Uniform)</li>
+      <li>Week 24: Implement Bayes theorem — medical test scenario — compute posterior step by step</li>
+      <li>Week 26: Derive cross-entropy from MLE on paper — then code it in Python</li>
+      <li>Week 28: Compute KL divergence between two Gaussians — visualize them overlapping</li>
+      <li>Week 30: Build logistic regression from scratch using MLE — train on toy dataset</li>
+    </ul>
+  </div>
+
   <div class="section-label">Resources for Phase 4</div>
   <div class="resources-row">
-    <a href="https://www.youtube.com/c/joshstarmer" target="_blank" class="resource-pill">📺 <span>StatQuest with Josh Starmer <span class="type">youtube (best ever)</span></span></a>
-    <a href="https://greenteapress.com/wp/think-bayes/" target="_blank" class="resource-pill">📖 <span>Think Bayes — Allen Downey <span class="type">free book</span></span></a>
-    <a href="https://bayes.wustl.edu/etj/prob/book.pdf" target="_blank" class="resource-pill">📖 <span>Probability Theory — Jaynes <span class="type">free PDF</span></span></a>
-    <a href="https://docs.scipy.org/doc/scipy/reference/stats.html" target="_blank" class="resource-pill">🛠️ <span>SciPy.stats — simulate distributions <span class="type">python</span></span></a>
-    <a href="https://seeing-theory.brown.edu/" target="_blank" class="resource-pill">🛠️ <span>Seeing Theory — visual probability <span class="type">free online</span></span></a>
+    <a href="https://www.youtube.com/c/joshstarmer" target="_blank" class="resource-pill">📺 <span>StatQuest — Josh Starmer <span class="type">youtube · best stats channel ever</span></span></a>
+    <a href="https://seeing-theory.brown.edu/" target="_blank" class="resource-pill">🛠️ <span>Seeing Theory — Visual Probability <span class="type">free · use before every topic</span></span></a>
+    <a href="https://greenteapress.com/wp/think-bayes/" target="_blank" class="resource-pill">📖 <span>Think Bayes — Allen Downey <span class="type">free book · simulation approach</span></span></a>
+    <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDOjmo3Y6ADm0ScWAlEXf-fp" target="_blank" class="resource-pill">📺 <span>3Blue1Brown — Probability <span class="type">youtube</span></span></a>
+    <a href="https://bayes.wustl.edu/etj/prob/book.pdf" target="_blank" class="resource-pill">📖 <span>Probability Theory — Jaynes <span class="type">free PDF · advanced</span></span></a>
+    <a href="https://docs.scipy.org/doc/scipy/reference/stats.html" target="_blank" class="resource-pill">🛠️ <span>SciPy.stats — Simulate Distributions <span class="type">python</span></span></a>
+  </div>
+
+  <div class="spiral-review">
+    <strong>🌀 Spiral Review — End of Phase 4</strong>
+    Can you derive cross-entropy loss from MLE in one page without looking it up? Can you explain in plain English what KL divergence measures? Can you apply Bayes theorem to a new scenario you've never seen? These are your Phase 4 graduation questions.
   </div>
 
   <div class="exercises-box">
-    <h4>🔥 Brain Warm-Up Exercises — Phase 4</h4>
+    <h4>🔥 Daily Exercises — Phase 4 · ~45 min/day</h4>
     <ul class="exercise-list">
-      <li>Simulate a coin flip 10,000 times — plot the distribution of heads</li>
-      <li>Derive cross-entropy loss from MLE by hand (write each step)</li>
-      <li>Compute KL divergence between two Gaussians in Python</li>
-      <li>Apply Bayes theorem to a medical test scenario — compute posterior</li>
-      <li>Plot 6 probability distributions. Describe when each is used in ML</li>
-      <li>Implement logistic regression from scratch using MLE, no sklearn</li>
+      <li>Simulate before formula — always. Open Python before opening a textbook</li>
+      <li>Use Seeing Theory for every new concept before reading its definition</li>
+      <li>Describe every distribution in one sentence — what real phenomenon does it model?</li>
+      <li>Feynman test: explain entropy to someone who doesn't know math</li>
+      <li>Weekly project task — non-negotiable</li>
+      <li>StatQuest video per concept — rewatch if not 100% clear</li>
     </ul>
   </div>
 </div>
@@ -763,80 +1042,149 @@
 <div class="phase-banner p5">
   <div>
     <div class="phase-num">Phase 05</div>
-    <div class="phase-title">Deep Learning Math — Putting It All Together</div>
+    <div class="phase-title">Deep Learning Math — All Tools, One System</div>
   </div>
-  <div class="phase-duration">Weeks 28–52+</div>
+  <div class="phase-duration">Weeks 28–52+ · Spiral Pass 2 on everything</div>
 </div>
 
 <div class="phase-body">
-  <p class="phase-intro">Now the payoff. Every concept you built becomes a tool. You'll read papers, derive equations, and understand why architectural choices are made — not just how to implement them.</p>
+  <p class="phase-intro">Now the payoff. Every concept becomes a tool. Phase 5 is your second spiral pass — you revisit calculus, linear algebra, and probability but now at full depth, applied to real architectures. You also begin reading papers — starting easy and climbing deliberately.</p>
 
   <div class="topic-grid">
 
     <div class="topic-card ml-link">
       <span class="topic-badge badge-ml">ML Critical</span>
       <div class="topic-name">Neural Networks from Scratch</div>
-      <div class="topic-why">Build a net using only NumPy. Write forward pass, compute loss, backprop by hand. This crystallizes everything — calculus, linear algebra, probability — into one working system.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Understanding PyTorch autograd, debugging training, reading architecture papers.</div>
+      <div class="topic-why">Build a net using only NumPy. Write forward pass, compute loss, backprop by hand. This crystallizes everything — calculus, linear algebra, probability — into one working system. Do not use PyTorch yet.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Understanding PyTorch autograd, debugging training, reading architecture papers confidently.</div>
     </div>
 
     <div class="topic-card ml-link">
       <span class="topic-badge badge-ml">ML Critical</span>
-      <div class="topic-name">Optimization Theory</div>
-      <div class="topic-why">Why does Adam work better than SGD? What are saddle points? What is the Hessian and why does curvature matter? This is the difference between tuning hyperparameters blindly vs intelligently.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>SGD, Adam, learning rate schedules, loss landscape analysis.</div>
+      <div class="topic-name">Optimization Theory (Deep Dive)</div>
+      <div class="topic-why">Why does Adam work better than SGD? What are saddle points? What is the Hessian? This is the difference between tuning hyperparameters blindly vs intelligently. Second spiral pass on calculus.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>SGD, Adam, learning rate schedules, loss landscape analysis, convergence theory.</div>
     </div>
 
     <div class="topic-card core">
       <span class="topic-badge badge-core">Core</span>
       <div class="topic-name">Convolutions & Signal Math</div>
-      <div class="topic-why">A convolution is a sliding dot product — measuring local pattern similarity. CNNs work because of this: they detect features (edges, shapes) at any location in an image.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>CNNs for vision, 1D convolutions for text, graph convolutions for GNNs.</div>
+      <div class="topic-why">A convolution is a sliding dot product — measuring local pattern similarity. CNNs work because of this. Connects directly back to Fourier from Phase 2 — the spiral paying off.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>CNNs for vision, 1D convolutions for text, graph convolutions for GNNs.</div>
     </div>
 
     <div class="topic-card ml-link">
       <span class="topic-badge badge-ml">ML Critical</span>
       <div class="topic-name">Attention Mechanism Math</div>
-      <div class="topic-why">Attention = soft lookup. The math is Q·Kᵀ/√d → softmax → weighted sum of V. Once you can derive this from linear algebra and probability, Transformers become obvious.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Every Transformer, GPT, BERT, ViT, diffusion model using attention.</div>
+      <div class="topic-why">Attention = soft lookup. The math is Q·Kᵀ/√d → softmax → weighted sum of V. Second spiral pass on linear algebra. When you derive this from scratch, Transformers stop being magic.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Every Transformer, GPT, BERT, ViT, diffusion model using attention layers.</div>
     </div>
 
     <div class="topic-card visual">
       <span class="topic-badge badge-visual">Visual First</span>
       <div class="topic-name">Generative Model Math (VAE, GAN, Diffusion)</div>
-      <div class="topic-why">VAEs use probability + calculus. GANs use game theory + optimization. Diffusion uses stochastic calculus. These are the frontier — and they're built from everything you've learned.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Stable Diffusion, DALL-E, GPT training, text-to-image research.</div>
+      <div class="topic-why">VAEs use probability + calculus (ELBO). GANs use optimization theory. Diffusion uses stochastic calculus. These are the frontier — and every concept you've built leads here.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>Stable Diffusion, DALL-E, GPT training, text-to-image research.</div>
     </div>
 
     <div class="topic-card core">
       <span class="topic-badge badge-core">Core</span>
-      <div class="topic-name">Reading Research Papers</div>
-      <div class="topic-why">The goal of this entire roadmap: you can pick up "Attention Is All You Need" or any landmark paper, read the equations, and understand what's being claimed. This is the finish line.</div>
-      <div class="topic-ml-use"><strong>Where you'll see this in ML</strong>Staying current, implementing SOTA, designing novel architectures.</div>
+      <div class="topic-name">Information Theory (Deep Dive)</div>
+      <div class="topic-why">Second spiral pass on entropy and KL divergence — now at full depth. Mutual information, rate distortion, capacity. These underpin VAEs, GANs, and the theory of why deep learning works at all.</div>
+      <div class="topic-ml-use"><strong>ML connection</strong>VAE ELBO derivation, InfoGAN, representation learning theory, compression.</div>
     </div>
 
   </div>
 
+  <!-- PARALLEL PROJECT -->
+  <div class="project-box">
+    <div class="project-box-label">🔨 Parallel Project — Phase 5</div>
+    <h4>Build a Model. Read a Paper. Understand Both.</h4>
+    <p>Your Phase 5 project is two-track. Track 1: implement a model from scratch using everything you've built. Track 2: read your first real paper alongside the implementation. See the equations you derived appear on the page.</p>
+    <ul class="project-tasks">
+      <li>Implement full neural net in NumPy — forward + backprop + SGD update</li>
+      <li>Implement attention from scratch — derive Q, K, V matrices yourself first</li>
+      <li>Port your NumPy net to PyTorch — understand every autograd step</li>
+      <li>Read "Attention Is All You Need" — annotate every equation with your own notes</li>
+      <li>Implement a VAE — write the ELBO loss from first principles before coding</li>
+      <li>Run Karpathy's micrograd — understand every single line before Phase 5 ends</li>
+    </ul>
+  </div>
+
   <div class="section-label">Resources for Phase 5</div>
   <div class="resources-row">
-    <a href="https://www.deeplearningbook.org/" target="_blank" class="resource-pill">📖 <span>Deep Learning — Goodfellow, Bengio, Courville <span class="type">free online</span></span></a>
-    <a href="https://mml-book.github.io/" target="_blank" class="resource-pill">📖 <span>Mathematics for Machine Learning — Deisenroth <span class="type">free PDF</span></span></a>
-    <a href="https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ" target="_blank" class="resource-pill">📺 <span>Andrej Karpathy — Neural Nets: Zero to Hero <span class="type">youtube</span></span></a>
+    <a href="https://www.deeplearningbook.org/" target="_blank" class="resource-pill">📖 <span>Deep Learning — Goodfellow et al. <span class="type">free online · the bible</span></span></a>
+    <a href="https://mml-book.github.io/" target="_blank" class="resource-pill">📖 <span>Mathematics for ML — Deisenroth <span class="type">free PDF</span></span></a>
+    <a href="https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ" target="_blank" class="resource-pill">📺 <span>Karpathy — Neural Nets: Zero to Hero <span class="type">youtube · essential</span></span></a>
     <a href="https://course.fast.ai/Lessons/part2.html" target="_blank" class="resource-pill">📺 <span>fast.ai Part 2 — From Scratch <span class="type">course</span></span></a>
-    <a href="https://paperswithcode.com/" target="_blank" class="resource-pill">🛠️ <span>Papers With Code — read + implement <span class="type">practice</span></span></a>
-    <a href="https://www.youtube.com/c/YannicKilcher" target="_blank" class="resource-pill">📺 <span>Yannic Kilcher — paper walkthroughs <span class="type">youtube</span></span></a>
+    <a href="https://paperswithcode.com/" target="_blank" class="resource-pill">🛠️ <span>Papers With Code <span class="type">read + implement</span></span></a>
+    <a href="https://www.youtube.com/c/YannicKilcher" target="_blank" class="resource-pill">📺 <span>Yannic Kilcher — Paper Walkthroughs <span class="type">youtube</span></span></a>
   </div>
 
   <div class="exercises-box">
-    <h4>🔥 Brain Warm-Up Exercises — Phase 5</h4>
+    <h4>🔥 Daily Exercises — Phase 5 · ~45 min/day</h4>
     <ul class="exercise-list">
-      <li>Implement a full neural net in NumPy: forward + backprop + SGD</li>
-      <li>Implement attention from scratch — derive Q, K, V matrices yourself</li>
-      <li>Pick 1 paper per month from Papers With Code. Read the math section</li>
-      <li>Re-implement a model in PyTorch that you first built in NumPy</li>
-      <li>Write the ELBO loss of a VAE by hand — trace each probability term</li>
-      <li>Karpathy's micrograd: understand every line before moving to Phase 5</li>
+      <li>Implement one architecture component from scratch weekly — no libraries</li>
+      <li>After each implementation: read the corresponding paper section</li>
+      <li>Write the ELBO loss of a VAE by hand — trace every probability term</li>
+      <li>Derive the attention formula from scratch — don't look it up</li>
+      <li>One paper per month — use the paper reading system below</li>
+      <li>Spiral review: revisit Phase 2 chain rule and Phase 4 MLE monthly</li>
     </ul>
+  </div>
+</div>
+
+
+<!-- PAPER READING SECTION -->
+<div class="papers-section">
+  <div class="container">
+    <h2>How to Read Research Papers</h2>
+    <p class="papers-sub">// a system for going from afraid of papers → comfortable with them → fluent in them</p>
+
+    <div class="paper-how-box">
+      <h4>The 3-Pass Method — How to Read Any Paper</h4>
+      <ol class="paper-steps">
+        <li><strong>Pass 1 — Bird's Eye (10 min):</strong> Read title, abstract, intro, and conclusion only. Don't touch the math. Write one sentence: "This paper claims that..."</li>
+        <li><strong>Pass 2 — Structure (30 min):</strong> Read all headings, figure captions, and the first sentence of each paragraph. Understand the structure. What problem? What method? What result?</li>
+        <li><strong>Pass 3 — Deep Read (2–4 hours):</strong> Now read fully, including math. For every equation: identify what each symbol is, what the equation claims, and why this formulation was chosen. Open a notebook. Derive alongside.</li>
+        <li><strong>Implement one thing:</strong> Even if it's just the loss function or a single layer. Code forces precision. If you can implement it, you understood it.</li>
+        <li><strong>Write a 1-paragraph summary:</strong> In plain English, no jargon. Share it — as a note, a blog post, or just in your notebook. This is the Feynman test applied to papers.</li>
+      </ol>
+    </div>
+
+    <div class="section-label" style="color: rgba(245,240,232,0.4);">The Paper Reading Ladder — Start Here, Climb Deliberately</div>
+    <div class="paper-ladder">
+      <div class="paper-rung">
+        <div class="paper-rung-level">Rung 1 · Month 6–8</div>
+        <div class="paper-rung-title">Explainer-First Papers</div>
+        <div class="paper-rung-desc">Papers written for broad audiences. Light math. Mostly concepts. Start here to build the habit without the fear.<br><br>• "A Visual Introduction to Machine Learning"<br>• Colah's blog posts (LSTM, embeddings, convolutions)<br>• Distill.pub articles — all of them</div>
+      </div>
+      <div class="paper-rung rung2">
+        <div class="paper-rung-level">Rung 2 · Month 9–12</div>
+        <div class="paper-rung-title">Classic ML Papers</div>
+        <div class="paper-rung-desc">Landmark papers written clearly. Math present but derivable from your foundation.<br><br>• Original Logistic Regression paper<br>• "A Training Algorithm for Optimal Margin Classifiers" (SVM)<br>• "Dropout: A Simple Way to Prevent Overfitting"</div>
+      </div>
+      <div class="paper-rung rung3">
+        <div class="paper-rung-level">Rung 3 · Month 12–16</div>
+        <div class="paper-rung-title">Foundational DL Papers</div>
+        <div class="paper-rung-desc">The papers that shaped modern deep learning. Dense but derivable.<br><br>• "Playing Atari with Deep Reinforcement Learning" (DQN)<br>• "Batch Normalization" — Ioffe & Szegedy<br>• "Attention Is All You Need" — Vaswani et al.</div>
+      </div>
+      <div class="paper-rung rung4">
+        <div class="paper-rung-level">Rung 4 · Month 16+</div>
+        <div class="paper-rung-title">SOTA Research Papers</div>
+        <div class="paper-rung-desc">Current research. Assumes fluency. Use Yannic Kilcher walkthroughs alongside.<br><br>• Papers from NeurIPS / ICML / ICLR<br>• Use Papers With Code to find implementations<br>• Pick one topic area and go deep</div>
+      </div>
+    </div>
+
+    <div class="section-label" style="color: rgba(245,240,232,0.4);">Resources for Reading Papers</div>
+    <div class="resources-row">
+      <a href="https://distill.pub/" target="_blank" class="resource-pill" style="border-color: rgba(255,255,255,0.2); color: var(--paper);">🌐 <span>Distill.pub — Visual ML Research <span class="type">start here · rung 1</span></span></a>
+      <a href="https://colah.github.io/" target="_blank" class="resource-pill" style="border-color: rgba(255,255,255,0.2); color: var(--paper);">✍️ <span>Colah's Blog — Intuitive Explainers <span class="type">rung 1–2</span></span></a>
+      <a href="https://paperswithcode.com/" target="_blank" class="resource-pill" style="border-color: rgba(255,255,255,0.2); color: var(--paper);">🛠️ <span>Papers With Code <span class="type">find + implement</span></span></a>
+      <a href="https://arxiv.org/list/cs.LG/recent" target="_blank" class="resource-pill" style="border-color: rgba(255,255,255,0.2); color: var(--paper);">📄 <span>arXiv — CS.LG Latest Papers <span class="type">rung 3–4</span></span></a>
+      <a href="https://www.youtube.com/c/YannicKilcher" target="_blank" class="resource-pill" style="border-color: rgba(255,255,255,0.2); color: var(--paper);">📺 <span>Yannic Kilcher — Paper Walkthroughs <span class="type">read alongside</span></span></a>
+      <a href="https://www.semanticscholar.org/" target="_blank" class="resource-pill" style="border-color: rgba(255,255,255,0.2); color: var(--paper);">🔍 <span>Semantic Scholar — Find Related Papers <span class="type">research tool</span></span></a>
+    </div>
   </div>
 </div>
 
@@ -845,36 +1193,36 @@
 <div class="tracker-section">
   <div class="container">
     <h2>Your Learning Tracker System</h2>
-    <p class="tracker-sub">// How to track progress without overwhelm</p>
+    <p class="tracker-sub">// realistic for a full-time job · built around 45–60 min/day</p>
 
     <div class="tracker-grid">
       <div class="tracker-card">
         <h4>The Feynman Test</h4>
-        <p>After every topic: explain it to an imaginary 12-year-old with no jargon. If you can't, you don't know it yet. Write it in a notebook.</p>
+        <p>After every topic: explain it in 60 seconds to an imaginary 12-year-old, no jargon. If you can't, you don't own it yet. Write it in your notebook. This reveals gaps instantly.</p>
       </div>
       <div class="tracker-card">
         <h4>Notion / Obsidian</h4>
-        <p>One page per concept. Sections: What is it → Why it exists → ML connection → My intuition in plain English → Code example.</p>
+        <p>One page per concept. Sections: What is it → Why it exists → ML/Physics connection → My intuition in plain English → Code snippet → One Feynman summary.</p>
       </div>
       <div class="tracker-card">
-        <h4>Spaced Repetition</h4>
-        <p>Use Anki for formulas and definitions. Don't memorize — test. Create a card for each: "What does the gradient point toward?"</p>
+        <h4>Anki — Lean Set</h4>
+        <p>Keep it to 10–15 cards per phase. Only key definitions and formulas. 5 minutes of Anki daily is sustainable. 30 cards/day is not — that's how you quit.</p>
       </div>
       <div class="tracker-card">
-        <h4>Monthly Review</h4>
-        <p>On the 1st of each month: revisit Phase 1 exercises. Can you still do them cold? Retention is everything. Revise the weak spots.</p>
+        <h4>Monthly Spiral Review</h4>
+        <p>On the 1st of each month: pick 3 concepts from past phases and test yourself cold. Not revising — testing. Write it out. If you can still do it: locked. If not: 2-day refresh.</p>
       </div>
       <div class="tracker-card">
         <h4>Struggle Log</h4>
-        <p>Keep a "stuck" log. When something doesn't click, write it down. Return to it in 3 days with fresh eyes. Most confusion resolves.</p>
+        <p>When something doesn't click, write it in a "stuck" log with a date. Revisit in 3 days with fresh eyes. Most confusion resolves on its own. The log stops you from spiraling.</p>
       </div>
       <div class="tracker-card">
-        <h4>Progress Milestone</h4>
-        <p>Phase complete = implement one ML concept using that phase's math from scratch. No libraries. If it runs: phase is unlocked.</p>
+        <h4>Phase Unlock Test</h4>
+        <p>Phase complete = implement one ML concept using that phase's math from scratch in Python. If it runs and you can explain every line: phase unlocked. No implementation = not done.</p>
       </div>
     </div>
 
-    <div class="section-label" style="color: rgba(245,240,232,0.4);">Weekly Habit System</div>
+    <div class="section-label" style="color: rgba(245,240,232,0.4);">Realistic Weekly Habit System — Full-Time Job Friendly</div>
     <table class="habit-table">
       <thead>
         <tr>
@@ -886,46 +1234,58 @@
       </thead>
       <tbody>
         <tr>
-          <td>Solve 3 practice problems (current phase)</td>
+          <td>Solve 2 practice problems (current phase)</td>
           <td><span class="tag tag-daily">Daily</span></td>
-          <td>30 min</td>
+          <td>20 min</td>
           <td>Muscle memory + retention</td>
         </tr>
         <tr>
           <td>Watch 1 visual explanation video</td>
           <td><span class="tag tag-daily">Daily</span></td>
-          <td>20 min</td>
-          <td>Intuition building</td>
+          <td>15 min</td>
+          <td>Intuition building — always visual first</td>
         </tr>
         <tr>
-          <td>Write Feynman explanation in notebook</td>
+          <td>Feynman test in notebook</td>
           <td><span class="tag tag-daily">Daily</span></td>
-          <td>10 min</td>
-          <td>Reveal gaps instantly</td>
+          <td>5 min</td>
+          <td>Reveal gaps before they compound</td>
         </tr>
         <tr>
-          <td>Code one concept from scratch in Python</td>
+          <td>Anki review</td>
+          <td><span class="tag tag-daily">Daily</span></td>
+          <td>5 min</td>
+          <td>Formulas stay sharp — keep deck small</td>
+        </tr>
+        <tr>
+          <td>Code one concept from scratch</td>
           <td><span class="tag tag-weekly">3×/week</span></td>
-          <td>45 min</td>
-          <td>Forces real understanding</td>
-        </tr>
-        <tr>
-          <td>Anki review session</td>
-          <td><span class="tag tag-daily">Daily</span></td>
-          <td>10 min</td>
-          <td>Keep formulas sharp</td>
-        </tr>
-        <tr>
-          <td>Revisit one old concept (previous phase)</td>
-          <td><span class="tag tag-weekly">Weekly</span></td>
           <td>30 min</td>
-          <td>Prevent decay of knowledge</td>
+          <td>Forces real understanding — non-negotiable</td>
         </tr>
         <tr>
-          <td>Read one ML paper section (Phase 5+)</td>
+          <td>Parallel project task</td>
           <td><span class="tag tag-weekly">Weekly</span></td>
           <td>45 min</td>
-          <td>Apply to real research</td>
+          <td>Applied context — keeps learning grounded</td>
+        </tr>
+        <tr>
+          <td>Revisit one past concept (spiral)</td>
+          <td><span class="tag tag-weekly">Weekly</span></td>
+          <td>20 min</td>
+          <td>Prevent decay — the spiral method in practice</td>
+        </tr>
+        <tr>
+          <td>Read one paper (Phase 5+)</td>
+          <td><span class="tag tag-optional">Monthly</span></td>
+          <td>2–4 hrs</td>
+          <td>Build the research reading habit gradually</td>
+        </tr>
+        <tr>
+          <td>Full spiral review of past phases</td>
+          <td><span class="tag tag-optional">Monthly</span></td>
+          <td>60 min</td>
+          <td>Long-term retention — the real insurance policy</td>
         </tr>
       </tbody>
     </table>
@@ -937,47 +1297,47 @@
 <div class="tools-section">
   <div class="container">
     <h2>Visual Learning Tools</h2>
-    <p class="tools-sub">// Because math without pictures is just symbols</p>
+    <p class="tools-sub">// because math without pictures is just symbols</p>
     <div class="tools-grid">
       <div class="tool-card t1">
         <div class="tool-icon">📐</div>
         <div class="tool-name">3Blue1Brown</div>
-        <div class="tool-desc">The single best visual math channel. Watch before every topic — Essence of Calculus, Linear Algebra, Probability. Non-negotiable.</div>
+        <div class="tool-desc">The single best visual math channel on the planet. Watch before every topic. Calculus, Linear Algebra, Probability, Differential Equations, Fourier — all covered. Non-negotiable.</div>
       </div>
       <div class="tool-card t2">
         <div class="tool-icon">🔢</div>
         <div class="tool-name">Desmos / GeoGebra</div>
-        <div class="tool-desc">Graph every function you encounter. Drag sliders. See what changes. Never trust a formula you haven't plotted.</div>
+        <div class="tool-desc">Graph every function you encounter. Drag sliders. See what changes. Never trust a formula you haven't plotted. These are your most-used tools in Phases 1 and 2.</div>
       </div>
       <div class="tool-card t3">
         <div class="tool-icon">👁️</div>
         <div class="tool-name">Seeing Theory</div>
-        <div class="tool-desc">An interactive visual introduction to probability and statistics. Brown University's free online textbook. Use for Phase 4.</div>
+        <div class="tool-desc">An interactive visual intro to probability and statistics from Brown University. Use this before every Phase 4 topic — simulate first, formula second. This is how stats intuition is built.</div>
       </div>
       <div class="tool-card t1">
         <div class="tool-icon">🧮</div>
         <div class="tool-name">Immersive Math</div>
-        <div class="tool-desc">The world's first fully interactive linear algebra textbook. Every concept shown with animated figures. Free online.</div>
+        <div class="tool-desc">The world's first fully interactive linear algebra textbook. Every concept animated. Free online. Use alongside Phase 3 — especially for eigenvectors and projections.</div>
       </div>
       <div class="tool-card t4">
         <div class="tool-icon">🐍</div>
         <div class="tool-name">Python + Matplotlib</div>
-        <div class="tool-desc">Build your own visualizations. If you can code a concept, you understand it. Visualize every formula you learn.</div>
+        <div class="tool-desc">Build your own visualizations. If you can code a concept, you understand it. Every formula you learn gets plotted. Your Jupyter lab notebook is your living proof of understanding.</div>
       </div>
       <div class="tool-card t2">
-        <div class="tool-icon">🤖</div>
+        <div class="tool-icon">🔬</div>
         <div class="tool-name">Wolfram Alpha</div>
-        <div class="tool-desc">Verify calculus problems. Get step-by-step breakdowns. Use to check your manual work, not to replace it.</div>
+        <div class="tool-desc">Verify calculus problems, get step-by-step derivations. Use to check your manual work — not to replace it. If your answer differs from Wolfram's, find out why before moving on.</div>
       </div>
       <div class="tool-card t3">
         <div class="tool-icon">🃏</div>
         <div class="tool-name">Anki Flashcards</div>
-        <div class="tool-desc">Spaced repetition system. Create one card per formula — write them in your own words. Review 10 min daily, non-negotiable.</div>
+        <div class="tool-desc">Spaced repetition for formulas. Keep the deck small — 10–15 cards per phase max. Write cards in your own words. 5 min daily. The goal is permanent retention, not a large deck.</div>
       </div>
       <div class="tool-card t4">
-        <div class="tool-icon">📓</div>
-        <div class="tool-name">Jupyter Notebooks</div>
-        <div class="tool-desc">Live code + equations + plots in one place. Keep one notebook per phase. Your learning journal and proof of understanding.</div>
+        <div class="tool-icon">🌐</div>
+        <div class="tool-name">Distill.pub</div>
+        <div class="tool-desc">Research papers written with beautiful interactive visualizations. Your gateway to reading real ML research without fear. Start here in Phase 5 before touching arXiv papers.</div>
       </div>
     </div>
   </div>
@@ -991,33 +1351,43 @@
     <div class="principles">
       <div class="principle">
         <div class="principle-num">1</div>
-        <h4>Why before How</h4>
-        <p>Never learn a formula before understanding the problem it solves. "Why does the chain rule exist?" before "how do I apply it?"</p>
+        <h4>Why Before How</h4>
+        <p>Never learn a formula before understanding the problem it solves. "Why does the chain rule exist?" before "how do I apply it?" Always.</p>
       </div>
       <div class="principle">
         <div class="principle-num">2</div>
-        <h4>Plot Everything</h4>
-        <p>If you can't draw it, you don't own it. Every new function, equation, or transformation gets graphed before it gets used.</p>
+        <h4>Simulate Before Formula</h4>
+        <p>Especially for statistics. Run the experiment in Python before reading the equation. The formula is just a summary of what you already observed.</p>
       </div>
       <div class="principle">
         <div class="principle-num">3</div>
-        <h4>ML Connection Rule</h4>
-        <p>For every math concept learned: find one real ML application before moving on. This bridges theory to intuition permanently.</p>
+        <h4>Plot Everything</h4>
+        <p>If you can't draw it, you don't own it. Every new function, equation, or transformation gets graphed before it gets used. No exceptions.</p>
       </div>
       <div class="principle">
         <div class="principle-num">4</div>
-        <h4>Implement or it Didn't Happen</h4>
-        <p>Reading ≠ understanding. Code a neural net, code gradient descent, code attention. Your fingers need to know what your brain knows.</p>
+        <h4>Cross-Domain Connection</h4>
+        <p>For every math concept: find its ML use AND its physics/chemistry use. Dual connections create dual memories — you'll never forget something that lives in two contexts.</p>
       </div>
       <div class="principle">
         <div class="principle-num">5</div>
-        <h4>Slow = Fast</h4>
-        <p>One concept fully understood beats five concepts half-learned. You will not revise Phase 1 if you master it once. Don't rush the foundation.</p>
+        <h4>Implement or It Didn't Happen</h4>
+        <p>Reading ≠ understanding. Code gradient descent. Code attention. Code logistic regression. Your fingers need to know what your brain knows.</p>
       </div>
       <div class="principle">
         <div class="principle-num">6</div>
-        <h4>Confusion is Progress</h4>
-        <p>The feeling of "this doesn't make sense" is exactly when you're learning. Log it. Sleep on it. Return to it. Confusion ≠ failure.</p>
+        <h4>Slow = Fast</h4>
+        <p>One concept fully understood beats five concepts half-learned. You will not re-learn Phase 1 if you master it once. Do not rush the foundation.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">7</div>
+        <h4>Spiral, Don't Linear</h4>
+        <p>You will revisit every concept. The first pass is for intuition. The second pass is for depth. Confusion on pass 1 is normal and expected — it's the scaffold, not the building.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">8</div>
+        <h4>45 Min/Day Beats 5 Hrs/Weekend</h4>
+        <p>Consistency is the only variable that matters. 45 focused minutes daily builds more than marathon sessions. Protect the daily habit above everything else.</p>
       </div>
     </div>
   </div>
@@ -1026,7 +1396,7 @@
 
 <!-- FOOTER -->
 <div class="footer">
-  <span>Math → ML Mastery Roadmap • Built for First Principles Learning</span>
+  <span>Math → ML & Beyond · v2 · Spiral Method · Built for Real Understanding</span>
   <span class="footer-quote">"In mathematics you don't understand things. You just get used to them." — von Neumann. Prove him wrong.</span>
 </div>
 
